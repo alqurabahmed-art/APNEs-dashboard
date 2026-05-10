@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Trainee Dashboard Pro</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+display: flex;
+background: #f4f7fb;
+}
+
+/* SIDEBAR */
+.sidebar {
+width: 240px;
+height: 100vh;
+background: #007a3d;
+color: white;
+padding: 20px;
+position: fixed;
+}
+
+.sidebar h2 {
+margin-bottom: 30px;
+}
+
+.sidebar a {
+display: block;
+color: white;
+text-decoration: none;
+padding: 12px;
+margin-bottom: 10px;
+border-radius: 8px;
+background: rgba(255,255,255,0.1);
+transition: 0.3s;
+}
+
+.sidebar a:hover {
+background: rgba(255,255,255,0.25);
+}
+
+/* MAIN */
+.main {
+margin-left: 240px;
+padding: 25px;
+width: 100%;
+}
+
+/* HEADER */
+.header {
+background: white;
+padding: 20px;
+border-radius: 12px;
+margin-bottom: 20px;
+font-weight: bold;
+font-size: 20px;
+box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+/* KPI CARDS */
+.cards {
+display: grid;
+grid-template-columns: repeat(4, 1fr);
+gap: 15px;
+margin-bottom: 20px;
+}
+
+.card {
+background: white;
+padding: 20px;
+border-radius: 14px;
+box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+text-align: center;
+font-weight: bold;
+}
+
+.card span {
+display: block;
+font-size: 22px;
+margin-top: 10px;
+color: #007a3d;
+}
+
+/* SEARCH */
+.search {
+width: 100%;
+padding: 12px;
+border-radius: 10px;
+border: 1px solid #ddd;
+margin-bottom: 15px;
+}
+
+/* TABLE */
+table {
+width: 100%;
+background: white;
+border-radius: 12px;
+overflow: hidden;
+box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+th {
+background: #007a3d;
+color: white;
+padding: 12px;
+}
+
+td {
+padding: 12px;
+text-align: center;
+border-bottom: 1px solid #eee;
+}
+
+/* GRID CHARTS */
+.charts {
+display: grid;
+grid-template-columns: repeat(2, 1fr);
+gap: 20px;
+margin-top: 20px;
+}
+
+.chart-box {
+background: white;
+padding: 20px;
+border-radius: 12px;
+box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+<h2>Dashboard</h2>
+<a href="#">🟢 Active Trainees</a>
+<a href="#">🎓 Graduated Trainees</a>
+<a href="#">📊 Analytics</a>
+<a href="#">📸 Engagements</a>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+<div class="header">
+Trainee Management System
+</div>
+
+<!-- KPI -->
+<div class="cards">
+<div class="card">Total <span>150</span></div>
+<div class="card">Active <span>100</span></div>
+<div class="card">Graduated <span>50</span></div>
+<div class="card">Completion <span>33%</span></div>
+</div>
+
+<!-- SEARCH -->
+<input class="search" placeholder="Search by ID / Name...">
+
+<!-- TABLE -->
+<table>
+<tr>
+<th>ID</th>
+<th>Name</th>
+<th>Department</th>
+<th>Track</th>
+<th>Status</th>
+</tr>
+
+<tr>
+<td>10001</td>
+<td>Ahmed</td>
+<td>IT</td>
+<td>OPE</td>
+<td>Active</td>
+</tr>
+
+<tr>
+<td>10002</td>
+<td>Sara</td>
+<td>HR</td>
+<td>TEC</td>
+<td>Active</td>
+</tr>
+</table>
+
+<!-- CHARTS -->
+<div class="charts">
+
+<div class="chart-box">
+<canvas id="trackChart"></canvas>
+</div>
+
+<div class="chart-box">
+<canvas id="deptChart"></canvas>
+</div>
+
+</div>
+
+</div>
+
+<script>
+// TRACK
+new Chart(document.getElementById('trackChart'), {
+type: 'pie',
+data: {
+labels: ['OPE','TEC','CRA','CLE'],
+datasets: [{
+data: [40,30,50,30],
+backgroundColor: ['#007a3d','#005c99','#00a86b','#2e86de']
+}]
+}
+});
+
+// DEPT
+new Chart(document.getElementById('deptChart'), {
+type: 'bar',
+data: {
+labels: ['IT','HR','Finance','Ops'],
+datasets: [{
+data: [20,30,40,60],
+backgroundColor: '#007a3d'
+}]
+}
+});
+</script>
+
+</body>
+</html>
